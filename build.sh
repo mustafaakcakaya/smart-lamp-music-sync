@@ -1,8 +1,8 @@
 #!/bin/zsh
-# Builds HueMuzik.app next to this script.
+# Builds NotaLambasi.app next to this script.
 set -e
 cd "${0:A:h}"
-mkdir -p HueMuzik.app/Contents/MacOS
-cp Info.plist HueMuzik.app/Contents/Info.plist
-swiftc -O -target "$(uname -m)-apple-macos14.4" main.swift -o HueMuzik.app/Contents/MacOS/HueMuzik
-codesign -s - -f HueMuzik.app
+mkdir -p NotaLambasi.app/Contents/MacOS
+cp Info.plist NotaLambasi.app/Contents/Info.plist
+swiftc -O -target "$(uname -m)-apple-macos14.4" main.swift -o NotaLambasi.app/Contents/MacOS/NotaLambasi
+codesign -s - -f NotaLambasi.app

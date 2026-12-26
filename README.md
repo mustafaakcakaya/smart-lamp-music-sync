@@ -1,4 +1,4 @@
-# Hue Müzik
+# Nota Lambası
 
 Bluetooth'lu bir Philips Hue ampulü Mac'te çalan müziğe bağlar. Hue Bridge gerekmez.
 
@@ -22,14 +22,14 @@ Uygulama yalnızca Mac'in çaldığı sesi dinler. Mikrofonu açmaz, sesi kaydet
 
 ```bash
 ./build.sh
-open HueMuzik.app
+open NotaLambasi.app
 ```
 
 Bluetooth ve sistem sesi izinlerini ver, sonra ampulü bir kez eşleştir:
 
 1. Ampulün elektriği açık olsun, Mac'i yakınına getir.
 2. Telefonda Hue uygulamasında **Ayarlar → Sesli asistanlar → Google Home** (ya da Alexa) bölümünden **Keşfedilebilir yap**'a bas. Sesli asistanın olması gerekmez; menü adları sürüme göre değişebilir.
-3. Telefondaki Hue uygulamasını kapat, Hue Müzik'i kapatıp aç.
+3. Telefondaki Hue uygulamasını kapat, Nota Lambası'nı kapatıp aç.
 4. Pencerede "Bağlandı, müziği aç" yazınca Mac'ten bir şarkı çal.
 
 Pencereyi kapatınca ampul eski haline döner. Yeniden derlersen macOS izinleri tekrar sorabilir.
@@ -39,14 +39,14 @@ Pencereyi kapatınca ampul eski haline döner. Yeniden derlersen macOS izinleri 
 | Belirti | Çözüm |
 | --- | --- |
 | Eşleşme beklemede kalıyor | Ampulü yeniden keşfedilebilir yap, uygulamayı kapatıp aç |
-| Telefon ampulü bulamıyor | Mac'teki Hue Müzik penceresini kapat |
+| Telefon ampulü bulamıyor | Mac'teki Nota Lambası penceresini kapat |
 | Işık tepki vermiyor | Müziğin Mac'ten çaldığını ve sistem sesi iznini kontrol et |
 | Videoda ses geç geliyor | "Sesi ışıkla eşitle" işaretini kaldır |
 
-Durum kaydı `~/Library/Logs/HueMuzik.log` dosyasındadır. Gecikme ve parlaklık ölçümlerini de görmek için:
+Durum kaydı `~/Library/Logs/NotaLambasi.log` dosyasındadır. Gecikme ve parlaklık ölçümlerini de görmek için:
 
 ```bash
-open HueMuzik.app --args --verbose
+open NotaLambasi.app --args --verbose
 ```
 
 ## Sınırlar
@@ -60,7 +60,7 @@ open HueMuzik.app --args --verbose
 Vuruş, nota ve ses bekletme testleri ampul olmadan, yapay sesle çalışır:
 
 ```bash
-HueMuzik.app/Contents/MacOS/HueMuzik --selftest
+NotaLambasi.app/Contents/MacOS/NotaLambasi --selftest
 ```
 
 ## Lisans
