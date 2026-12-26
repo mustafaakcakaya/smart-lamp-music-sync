@@ -1,0 +1,2 @@
+NSAudioCaptureUsageDescription = "To match the light to the music playing on your Mac.";
+NSBluetoothAlwaysUsageDescription = "To find and control your Hue lamp.";
