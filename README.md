@@ -38,6 +38,25 @@ open SmartLampMusicSync.app
 
 Yeniden derlersen macOS izinleri tekrar sorabilir.
 
+## Notalar ve renkler
+
+Oktav farkına bakılmıyor, ince Do ile kalın Do aynı rengi veriyor.
+
+| Nota | Renk |
+| --- | --- |
+| Do | Kırmızı |
+| Do# | Kızıl |
+| Re | Turuncu |
+| Re# | Kehribar |
+| Mi | Sarı |
+| Fa | Fıstık yeşili |
+| Fa# | Yeşil |
+| Sol | Turkuaz |
+| Sol# | Gök mavisi |
+| La | Mavi |
+| La# | Mor |
+| Si | Macenta |
+
 ## Sorun giderme
 
 | Belirti | Çözüm |
