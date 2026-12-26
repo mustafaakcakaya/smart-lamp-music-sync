@@ -255,7 +255,7 @@ final class SystemAudio {
         try check(AudioObjectGetPropertyData(tap, &address, 0, nil, &size, &format), "format")
         // No sub-device: a headset's own microphone must not end up in the input.
         let settings: [String: Any] = [
-            kAudioAggregateDeviceNameKey: "NotaLambasi",
+            kAudioAggregateDeviceNameKey: "SmartLampMusicSync",
             kAudioAggregateDeviceUIDKey: UUID().uuidString,
             kAudioAggregateDeviceIsPrivateKey: true,
             kAudioAggregateDeviceTapAutoStartKey: true,
@@ -421,9 +421,9 @@ final class Bulb: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
 let verbose = CommandLine.arguments.contains("--verbose")
 func recordDetail(_ s: @autoclosure () -> String) { if verbose { record(s()) } }
 
-/// Appends one status line to ~/Library/Logs/NotaLambasi.log.
+/// Appends one status line to ~/Library/Logs/SmartLampMusicSync.log.
 func record(_ s: String) {
-    let url = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Logs/NotaLambasi.log")
+    let url = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Logs/SmartLampMusicSync.log")
     let line = Data("\(Date()) \(s)\n".utf8)
     if let h = try? FileHandle(forWritingTo: url) { h.seekToEndOfFile(); h.write(line); try? h.close() } else { try? line.write(to: url) }
 }
@@ -453,7 +453,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     func applicationDidFinishLaunching(_ n: Notification) {
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 360, height: 160), styleMask: [.titled, .closable], backing: .buffered, defer: false)
-        window.title = "Nota Lambası"
+        window.title = "Smart Lamp Music Sync"
         window.delegate = self
         status.frame = NSRect(x: 20, y: 80, width: 320, height: 60)
         meter.frame = NSRect(x: 20, y: 20, width: 320, height: 18)

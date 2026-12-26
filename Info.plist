@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>Nota Lambası</string>
+	<string>Smart Lamp Music Sync</string>
 	<key>CFBundleExecutable</key>
-	<string>NotaLambasi</string>
+	<string>SmartLampMusicSync</string>
 	<key>CFBundleIdentifier</key>
-	<string>local.notalambasi</string>
+	<string>local.smartlampmusicsync</string>
 	<key>CFBundleName</key>
-	<string>NotaLambasi</string>
+	<string>SmartLampMusicSync</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>LSMinimumSystemVersion</key>
