@@ -1,25 +1,22 @@
 # Smart Lamp Music Sync
 
-**English:** A Mac app that makes a Bluetooth Philips Hue bulb follow the music playing on your Mac, no Hue Bridge needed. [Download the beta](https://github.com/mustafaakcakaya/smart-lamp-music-sync/releases/download/v0.9.0/SmartLampMusicSync-0.9.0.dmg) (macOS 14.4 or later). The app is in English and guides you through pairing. The light flashes quickly; do not use it around anyone with photosensitive epilepsy.
+Bluetooth'lu bir Philips Hue ampulü Mac'te çalan müziğe bağlayan küçük bir Mac uygulaması. Hue Bridge gerekmiyor.
 
-Bluetooth'lu bir Philips Hue ampulü Mac'te çalan müziğe bağlar. Hue Bridge gerekmez.
+Uygulama o an en güçlü duyulan notayı bulup ampulü o notanın rengine çeviriyor, vuruşlarda parlatıyor. Parlaklık Mac'in ses seviyesini takip ediyor. Işık müzikle aynı anda gelsin diye ses 0,24 saniye geciktiriliyor.
 
-- **Renk:** 12 notanın her birinin bir rengi var; ampul o an en güçlü duyulan notayı izler.
-- **Vuruş:** Her vuruşta ışık parlar ve kısa süreliğine beyaza yaklaşır.
-- **Parlaklık:** Mac'in ses seviyesini takip eder.
-- **Eşitleme:** Ses 0,24 saniye bekletilir, ışık ve müzik neredeyse aynı anda gelir.
+Mac'in çaldığı ses dinleniyor. Mikrofon açılmıyor, ses kaydedilmiyor ve internete bir şey gönderilmiyor.
 
-Uygulama yalnızca Mac'in çaldığı sesi dinler. Mikrofonu açmaz, sesi kaydetmez, internete bir şey göndermez.
+Işık hızla parlayıp renk değiştiriyor. Parlama saniyede en fazla üç ile sınırlı fakat ışığa duyarlı epilepsisi olanların kullanmamasını öneririm.
 
-> **Uyarı:** Işık müzikle birlikte hızla parlar ve renk değiştirir. Parlamalar saniyede üçü geçmeyecek şekilde sınırlı, yine de ışığa duyarlı epilepsisi olanlar kullanmamalı.
+In English: this Mac app makes a Bluetooth Philips Hue bulb follow the music playing on your Mac, without a Hue Bridge. You can [download the beta](https://github.com/mustafaakcakaya/smart-lamp-music-sync/releases/download/v0.9.0/SmartLampMusicSync-0.9.0.dmg) for macOS 14.4 or later. It guides you through pairing in English. The light flashes quickly, so please do not use it around anyone with photosensitive epilepsy.
 
 ![Uygulama penceresi](docs/playing-tr.png)
 
 ## Gerekenler
 
 - macOS 14.4 veya üstü (Apple Silicon ya da Intel)
-- Bluetooth'lu bir Philips Hue ampul. Renkli LCA006 ile denendi. Yalnızca beyaz ışık veren modellerde renk değişmez, sadece parlaklık müziği takip eder (bu modeller denenmedi).
-- Ampulün kurulu olduğu telefondaki Hue uygulaması (yalnızca ilk eşleştirme için)
+- Bluetooth'lu bir Philips Hue ampul. Renkli LCA006 ile denedik. Beyaz ışık veren modellerde sadece parlaklığın değişmesi gerekiyor (bu modelleri denemedik).
+- Ampulün kurulu olduğu telefondaki Hue uygulaması (ilk eşleştirme için)
 
 ## Kurulum
 
@@ -46,12 +43,12 @@ Yeniden derlersen macOS izinleri tekrar sorabilir.
 | Belirti | Çözüm |
 | --- | --- |
 | Lamba bulunamıyor | Elektriğini kontrol et, telefondaki Hue uygulamasını kapat |
-| Eşleştirme olmuyor | Telefonda **Keşfedilebilir yap**'a yeniden bas, onaylanınca Hue uygulamasını kapat ve hemen **Eşleştir**'e bas |
+| Eşleştirme olmuyor | Telefonda "Keşfedilebilir yap" seçeneğine yeniden bas, onaylanınca Hue uygulamasını kapat ve hemen "Eşleştir" düğmesine bas |
 | Telefon ampulü bulamıyor | Mac'teki Smart Lamp Music Sync penceresini kapat |
 | Işık tepki vermiyor | Müziğin Mac'ten çaldığını ve sistem sesi iznini kontrol et |
 | Videoda ses geç geliyor | "Sesi ışıkla eşitle" işaretini kaldır |
 
-Durum kaydı `~/Library/Logs/SmartLampMusicSync.log` dosyasındadır. Gecikme ve parlaklık ölçümlerini de görmek için:
+Durum kaydı `~/Library/Logs/SmartLampMusicSync.log` dosyasında. Gecikme ve parlaklık ölçümlerini de görmek için uygulamayı şöyle açabilirsin.
 
 ```bash
 open SmartLampMusicSync.app --args --verbose
@@ -59,19 +56,19 @@ open SmartLampMusicSync.app --args --verbose
 
 ## Sınırlar
 
-- Aynı anda tek lamba kullanılır.
-- Kulaklık, Bluetooth hoparlör ve başka Hue modelleri denenmedi.
-- Yaklaşık 200 Hz altındaki kalın notalar rengi seçmez, yalnızca vuruşu tetikler.
+- Aynı anda tek lamba kullanılıyor.
+- Kulaklık, Bluetooth hoparlör, başka Hue modelleri ve Intel işlemcili Mac'lerde nasıl çalıştığını bilmiyoruz.
+- 200 Hz civarının altındaki notalar rengi etkilemiyor.
 
 ## Test
 
-Vuruş, nota ve ses bekletme testleri ampul olmadan, yapay sesle çalışır:
+Vuruş, nota ve ses bekletme testleri ampul olmadan, yapay sesle çalışıyor.
 
 ```bash
 SmartLampMusicSync.app/Contents/MacOS/SmartLampMusicSync --selftest
 ```
 
-Arayüzün bütün ekranlarını resim olarak çıkarmak için: `tools/snapshots.sh <klasör>`
+Arayüzün bütün ekranlarını resim olarak çıkarmak için `tools/snapshots.sh <klasör>` komutunu kullanabilirsin.
 
 ## DMG hazırlama
 
@@ -79,7 +76,7 @@ Arayüzün bütün ekranlarını resim olarak çıkarmak için: `tools/snapshots
 ./package.sh
 ```
 
-DMG `dist/` klasörüne çıkar. Başka Mac'lerde uyarısız açılması için Developer ID sertifikası ve Apple onayı gerekir, `package.sh` başındaki açıklamaya bak.
+DMG `dist/` klasörüne çıkıyor. Başka Mac'lerde uyarısız açılması için Developer ID sertifikası ve Apple onayı gerekiyor. Ayrıntılar `package.sh` dosyasının başında yazıyor.
 
 ## Lisans
 
